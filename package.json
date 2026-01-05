@@ -1,0 +1,144 @@
+{
+  "name": "md-suite",
+  "displayName": "MD Suite",
+  "description": "Customizable Markdown tools and QOL enhancements for VS Code",
+  "version": "1.0.0",
+  "publisher": "SimplyLiz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SimplyLiz/md-suite"
+  },
+  "homepage": "https://github.com/SimplyLiz/md-suite#readme",
+  "bugs": {
+    "url": "https://github.com/SimplyLiz/md-suite/issues"
+  },
+  "keywords": [
+    "markdown",
+    "preview",
+    "toggle",
+    "productivity",
+    "qol"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onWebviewPanel:markdown.preview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "MD Suite",
+      "properties": {
+        "mdPreviewToggle.mode": {
+          "type": "string",
+          "default": "additional",
+          "enum": ["additional", "integration"],
+          "enumDescriptions": [
+            "Use separate shortcuts (Cmd+Shift+M) - does not override VS Code defaults",
+            "Replace VS Code's Cmd+Shift+V with true toggle behavior"
+          ],
+          "description": "Keybinding mode for the extension"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "mdPreviewToggle.showPreview",
+        "title": "Show Preview",
+        "category": "Markdown",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "mdPreviewToggle.showSource",
+        "title": "Show Source",
+        "category": "Markdown",
+        "icon": "$(code)"
+      },
+      {
+        "command": "mdPreviewToggle.previewSide",
+        "title": "Open Preview to the Side",
+        "category": "Markdown",
+        "icon": "$(split-horizontal)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mdPreviewToggle.showPreview",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "config.mdPreviewToggle.mode == 'additional' && editorLangId == markdown"
+      },
+      {
+        "command": "mdPreviewToggle.showSource",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "config.mdPreviewToggle.mode == 'additional' && activeWebviewPanelId == 'markdown.preview'"
+      },
+      {
+        "command": "mdPreviewToggle.showPreview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "config.mdPreviewToggle.mode == 'integration' && editorLangId == markdown"
+      },
+      {
+        "command": "mdPreviewToggle.showSource",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "config.mdPreviewToggle.mode == 'integration' && activeWebviewPanelId == 'markdown.preview'"
+      },
+      {
+        "command": "mdPreviewToggle.previewSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdPreviewToggle.showPreview",
+          "when": "editorLangId == markdown",
+          "group": "navigation"
+        },
+        {
+          "command": "mdPreviewToggle.showSource",
+          "when": "activeWebviewPanelId == 'markdown.preview'",
+          "group": "navigation"
+        },
+        {
+          "command": "mdPreviewToggle.previewSide",
+          "when": "editorLangId == markdown && !notebookEditorFocused",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mdPreviewToggle.showPreview",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        },
+        {
+          "command": "mdPreviewToggle.previewSide",
+          "when": "editorLangId == markdown",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
