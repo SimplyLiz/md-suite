@@ -1,19 +1,35 @@
 import * as vscode from 'vscode';
 
 export function activate(context: vscode.ExtensionContext) {
-    // Command: Show preview (from source)
+    // Command: Show preview in place (closes source, opens preview)
     const showPreviewCmd = vscode.commands.registerCommand(
         'mdPreviewToggle.showPreview',
-        () => {
-            vscode.commands.executeCommand('markdown.showPreview');
+        async () => {
+            const editor = vscode.window.activeTextEditor;
+            if (!editor || editor.document.languageId !== 'markdown') {
+                return;
+            }
+
+            const uri = editor.document.uri;
+            const viewColumn = editor.viewColumn;
+
+            // Close the current source editor
+            await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+
+            // Open preview in the same position
+            await vscode.commands.executeCommand('markdown.showPreview', uri, {
+                viewColumn: viewColumn,
+                preserveFocus: false
+            });
         }
     );
 
-    // Command: Show source (from preview)
+    // Command: Show source in place (closes preview, opens source)
     const showSourceCmd = vscode.commands.registerCommand(
         'mdPreviewToggle.showSource',
-        () => {
-            vscode.commands.executeCommand('markdown.showSource');
+        async () => {
+            // markdown.showSource handles going back to source from preview
+            await vscode.commands.executeCommand('markdown.showSource');
         }
     );
 
